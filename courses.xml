@@ -1,39 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xsl:stylesheet version="1.0" xmlns:xsl="http://w3.org">
-    <xsl:output method="html" encoding="UTF-8" indent="yes"/>
-
-    <!-- Ключ 1:teacher -->
-    <xsl:key name="byTeacher" match="teacher" use="."/>
-    <!-- Ключ 2:keyword -->
-    <xsl:key name="byKeyword" match="keyword" use="."/>
-
-    <xsl:template match="/">
-        <html>
-            <head>
-                <meta charset="UTF-8"/>
-                <title>Наши курсы</title>
-            </head>
-            <body>
-                <h1>Наши курсы</h1>
-                <h3>Курсы, которые читает Борисов И.О.</h3>
-                <ul>
-                    <xsl:for-each select="key('byTeacher', 'Борисов И.О.')">
-                        <li><xsl:value-of select="../../title"/></li>
-                    </xsl:for-each>
-                </ul>
-                <h3>Курсы, которые используют XML</h3>
-                <ul>
-                    <xsl:for-each select="key('byKeyword', 'XML')">
-                        <li><xsl:value-of select="../../title"/></li>
-                    </xsl:for-each>
-                </ul>
-                <h3>Курсы, которые читает Борисов И.О. и в которых есть тема XSLT</h3>
-                <ul>
-                    <xsl:for-each select="key('byTeacher', 'Борисов И.О.')[../../keywords/keyword = 'XSLT']">
-                        <li><xsl:value-of select="../../title"/></li>
-                    </xsl:for-each>
-                </ul>
-            </body>
-        </html>
-    </xsl:template>
-</xsl:stylesheet>
+<courses>
+	<course id="XML">
+ 		<title>XML технологии</title>
+ 		<keywords>
+  			<keyword>XML</keyword>
+  			<keyword>XML Schema</keyword>
+  			<keyword>XPath</keyword>
+  			<keyword>XSLT</keyword>
+ 		</keywords>
+ 		<teachers>
+  			<teacher>Федотов Е.А.</teacher>
+  			<teacher>Борисов И.О.</teacher>
+ 		</teachers>
+	</course>
+	<course id="WEB">
+ 		<title>Веб-разработка</title>
+ 		<keywords>
+  			<keyword>HTML</keyword>
+  			<keyword>CSS</keyword>
+  			<keyword>PHP</keyword>
+  			<keyword>JavaScript</keyword>
+  			<keyword>Node</keyword>
+ 		</keywords>
+ 		<teachers>
+  			<teacher>Борисов И.О.</teacher>
+  			<teacher>Сурначева А.Д.</teacher>
+ 		</teachers>
+	</course>
+ 	<course id="PHP">
+ 		<title>Программирование на PHP</title>
+ 		<keywords>
+  			<keyword>PHP</keyword>
+  			<keyword>XML</keyword>
+  			<keyword>XSLT</keyword>
+  			<keyword>MySQL</keyword>
+ 		</keywords>
+ 		<teachers>
+  			<teacher>Темняков Н.С.</teacher>
+  			<teacher>Борисов И.О.</teacher>
+ 		</teachers>
+	</course>
+</courses>
